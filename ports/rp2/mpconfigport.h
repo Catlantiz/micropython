@@ -59,7 +59,7 @@
 #endif
 // Enable USB Mass Storage with FatFS filesystem.
 #ifndef MICROPY_HW_USB_MSC
-#define MICROPY_HW_USB_MSC (0)
+#define MICROPY_HW_USB_MSC (1)
 #endif
 
 #ifndef MICROPY_HW_ENABLE_USB_RUNTIME_DEVICE
