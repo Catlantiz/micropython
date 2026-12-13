@@ -1,0 +1,24 @@
+name: Build RP2040 Custom UF2
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: 'false'
+      - name: Setup Toolchain & Submodules
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential python3
+          git submodule update --init lib/pico-sdk lib/tinyusb
+          make -C mpy-cross -j4
+      - name: Build RP2040 Firmware
+        run: |
+          make -C ports/rp2 BOARD=RPI_PICO -j4
+      - name: Upload UF2 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rp2040-msc-firmware
+          path: ports/rp2/build-RPI_PICO/firmware.uf2
